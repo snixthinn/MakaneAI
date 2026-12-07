@@ -723,7 +723,7 @@ window.finalizeOrder = async function(method) {
             })
         });
 
-        const data = await res.json();
+        const data = await window.safeJson(res);
 
         if (res.status === 401) {
             localStorage.removeItem("makan_user");
@@ -904,7 +904,7 @@ async function fetchMenuFromApi() {
             return;
         }
         if (!res.ok) return;
-        const data = await res.json();
+        const data = await window.safeJson(res);
         const docs = data?.items || [];
         menuData = docs.map(item => ({
             ...item,
@@ -1081,7 +1081,7 @@ window.performGeocode = async function(inputId, mapId) {
         const btn = document.getElementById('search-btn-' + mapId);
         btn.innerText = "⏳";
         const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}`);
-        const data = await res.json();
+        const data = await window.safeJson(res);
         if(data && data.length > 0) {
             const lat = parseFloat(data[0].lat);
             const lon = parseFloat(data[0].lon);
@@ -1166,7 +1166,7 @@ async function showHistory() {
             return;
         }
         if (!res.ok) throw new Error("Failed to fetch history");
-        const payload = await res.json();
+        const payload = await window.safeJson(res);
         const orders = payload?.orders || [];
 
         if (!orders.length) {
@@ -1246,7 +1246,7 @@ window.trackLatestOrderInChat = async function(forcedOrderId) {
             return;
         }
         if (!listRes.ok) throw new Error("Failed to load orders");
-        const listData = await listRes.json();
+        const listData = await window.safeJson(listRes);
         const mine = listData?.orders || [];
 
         if (mine.length === 0) {
@@ -1465,7 +1465,7 @@ window.trackLatestOrderInChat = async function(forcedOrderId) {
             try {
                 const r = await fetch(`/api/orders?id=${encodeURIComponent(orderId)}`, { credentials: "same-origin" });
                 if (!r.ok) return;
-                const d = await r.json();
+                const d = await window.safeJson(r);
                 if (d?.order) renderOrderTracker(d.order);
             } catch (_) {}
         }, 4000);

@@ -292,6 +292,19 @@
     };
     window.t = t;
 
+    // Safe JSON parser that avoids "Unexpected end of JSON input" when a static server (e.g. Live Server) lacks /api/*
+    window.safeJson = async function (res) {
+        const text = await res.text();
+        if (!text) {
+            return res.ok ? { ok: true } : { ok: false, error: `Server API unavailable (HTTP ${res.status}). Run "node dev-server.js" or "vercel dev" locally.` };
+        }
+        try {
+            return JSON.parse(text);
+        } catch (_) {
+            return { ok: false, error: `Non-JSON server response (HTTP ${res.status}). Run "node dev-server.js" or "vercel dev" locally.` };
+        }
+    };
+
     // Shared cookie-authenticated API helper (never touches third-party Firestore URLs from browser)
     window.apiFetch = async function (url, options = {}) {
         const opts = Object.assign({ credentials: "same-origin" }, options);
@@ -300,12 +313,7 @@
             opts.headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
         }
         const res = await fetch(url, opts);
-        let data = null;
-        try {
-            data = await res.json();
-        } catch (_) {
-            data = { ok: res.ok };
-        }
+        const data = await window.safeJson(res);
         if (!res.ok) {
             const err = new Error(data?.error || `Request failed (${res.status})`);
             err.status = res.status;

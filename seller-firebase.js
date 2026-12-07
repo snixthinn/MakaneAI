@@ -7,7 +7,7 @@ window.saveMenuToFirestore = async function(item) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(item)
   });
-  return await res.json();
+  return await window.safeJson(res);
 };
 
 window.updateStockFirestore = async function(id, stock) {
@@ -17,5 +17,5 @@ window.updateStockFirestore = async function(id, stock) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id, stock })
   });
-  return await res.json();
+  return await window.safeJson(res);
 };

@@ -859,7 +859,7 @@ window.loadSellerAccounts = async function() {
             window.location.href = 'login.html';
             return;
         }
-        const payload = await res.json();
+        const payload = await window.safeJson(res);
         if (!res.ok || !payload.ok) {
             tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-400 text-sm">${payload.error || 'Failed to load seller accounts.'}</td></tr>`;
             return;
@@ -922,7 +922,7 @@ window.createSellerAccount = async function() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, prefix, email, password })
         });
-        const data = await res.json();
+        const data = await window.safeJson(res);
 
         if (!res.ok || !data.ok) {
             showSellerMsg('❌ ' + (data.error || 'Failed to create seller account.'), 'error');

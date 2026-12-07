@@ -112,7 +112,7 @@ async function verifySellerSessionCookie() {
       return false;
     }
     if (res.ok) {
-      const data = await res.json();
+      const data = await window.safeJson(res);
       if (!data?.user || data.user.role !== "seller") {
         window.location.href = "index.html";
         return false;
@@ -161,7 +161,7 @@ window.saveNewMenu = async function() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, price, stock, emoji, tags })
     });
-    const data = await res.json();
+    const data = await window.safeJson(res);
     if (res.status === 401) { localStorage.removeItem("makan_user"); window.location.href = "login.html"; return; }
     if (!res.ok || !data.ok) throw new Error(data.error || "Failed to add menu item");
 
@@ -184,7 +184,7 @@ async function fetchInventoryOnce() {
     const res = await fetch("/api/products", { credentials: "same-origin" });
     if (res.status === 401) { localStorage.removeItem("makan_user"); window.location.href = "login.html"; return; }
     if (!res.ok) return;
-    const data = await res.json();
+    const data = await window.safeJson(res);
     menuData = data?.items || [];
     renderInventory();
   } catch (err) {
@@ -258,7 +258,7 @@ window.saveEditedMenu = async function() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, name, price, stock, emoji, tags })
     });
-    const data = await res.json();
+    const data = await window.safeJson(res);
     if (res.status === 401) { localStorage.removeItem("makan_user"); window.location.href = "login.html"; return; }
     if (!res.ok || !data.ok) throw new Error(data.error || "Failed to update item");
 
@@ -291,7 +291,7 @@ window.deleteProduct = async function(id) {
       method: "DELETE",
       credentials: "same-origin"
     });
-    const data = await res.json();
+    const data = await window.safeJson(res);
     if (res.status === 401) { localStorage.removeItem("makan_user"); window.location.href = "login.html"; return; }
     if (!res.ok || !data.ok) throw new Error(data.error || "Failed to delete product");
 
@@ -1137,7 +1137,7 @@ async function fetchOrdersOnce() {
     const res = await fetch("/api/orders", { credentials: "same-origin" });
     if (res.status === 401) { localStorage.removeItem("makan_user"); window.location.href = "login.html"; return; }
     if (!res.ok) return;
-    const data = await res.json();
+    const data = await window.safeJson(res);
     const orders = data?.orders || [];
     window.activeOrders = orders.reduce((acc, o) => { acc[o.id] = o; return acc; }, {});
     window.allIncomingOrders = orders;
@@ -1174,7 +1174,7 @@ window.updateOrderStatus = async function(orderId, status) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: orderId, status })
     });
-    const data = await res.json();
+    const data = await window.safeJson(res);
     if (res.status === 401) { localStorage.removeItem("makan_user"); window.location.href = "login.html"; return; }
     if (!res.ok || !data.ok) throw new Error(data.error || "Failed to update status");
     await fetchOrdersOnce();
@@ -1241,7 +1241,7 @@ window.openChatModal = function(orderId) {
     try {
       const res = await fetch(`/api/chats?key=${encodeURIComponent(key)}`, { credentials: "same-origin" });
       if (!res.ok) return;
-      const data = await res.json();
+      const data = await window.safeJson(res);
       renderOrderChatModalMessages(data?.chat?.messages || []);
     } catch (_) {}
   };
@@ -1264,7 +1264,7 @@ document.getElementById("sendChatBtn")?.addEventListener("click", async () => {
   await sendSellerChatTo(window.currentChatKey, window.activeOrders[window.currentChatOrderId], val);
   const res = await fetch(`/api/chats?key=${encodeURIComponent(window.currentChatKey)}`, { credentials: "same-origin" });
   if (res.ok) {
-    const data = await res.json();
+    const data = await window.safeJson(res);
     renderOrderChatModalMessages(data?.chat?.messages || []);
   }
 });
@@ -1327,7 +1327,7 @@ async function fetchAllInboxChats() {
   try {
     const res = await fetch("/api/chats", { credentials: "same-origin" });
     if (!res.ok) return;
-    const data = await res.json();
+    const data = await window.safeJson(res);
     inboxChatsCache = data?.chats || [];
     renderChatInboxSection(inboxChatsCache);
     updateUnreadBadge(inboxChatsCache);
@@ -1556,7 +1556,7 @@ window.openInboxDetail = function(chatKey) {
     try {
       const res = await fetch(`/api/chats?key=${encodeURIComponent(chatKey)}`, { credentials: "same-origin" });
       if (!res.ok) return;
-      const payload = await res.json();
+      const payload = await window.safeJson(res);
       const d = payload?.chat || {};
       const msgs = d.messages || [];
       renderInboxMessages(msgs);
@@ -1602,7 +1602,7 @@ window.sendInboxReply = async function() {
   await sendSellerChatTo(currentInboxChatKey, null, val);
   const res = await fetch(`/api/chats?key=${encodeURIComponent(currentInboxChatKey)}`, { credentials: "same-origin" });
   if (res.ok) {
-    const payload = await res.json();
+    const payload = await window.safeJson(res);
     renderInboxMessages(payload?.chat?.messages || []);
   }
 };

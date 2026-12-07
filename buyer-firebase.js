@@ -37,7 +37,7 @@ async function verifySessionCookie() {
       return;
     }
     if (res.ok) {
-      const data = await res.json();
+      const data = await window.safeJson(res);
       if (data && data.ok && data.user) {
         localStorage.setItem("makan_user", JSON.stringify(data.user));
         applyBuyerNav(data.user);
@@ -109,7 +109,7 @@ async function fetchBuyerChat() {
       return;
     }
     if (!res.ok) return;
-    const data = await res.json();
+    const data = await window.safeJson(res);
     const msgs = data?.chat?.messages || [];
     renderBuyerChatMessages(msgs);
   } catch (_) {}
@@ -155,7 +155,7 @@ window.sendBuyerChat = async function() {
       body: JSON.stringify({ text: val })
     });
     if (res.ok) {
-      const data = await res.json();
+      const data = await window.safeJson(res);
       renderBuyerChatMessages(data?.chat?.messages || []);
     }
   } catch (err) {
@@ -176,7 +176,7 @@ async function checkSellerMessagesOnce() {
   try {
     const res = await fetch("/api/chats", { credentials: "same-origin" });
     if (!res.ok) return;
-    const data = await res.json();
+    const data = await window.safeJson(res);
     const msgs = data?.chat?.messages || [];
     const lastIsSeller = msgs.length > 0 && msgs[msgs.length - 1].sender === "seller";
     const modalOpen = !document.getElementById("buyerChatModal")?.classList.contains("hidden");
@@ -220,7 +220,7 @@ window.trackLatestOrder = async function() {
       window.location.href = "login.html";
       return;
     }
-    const data = await res.json();
+    const data = await window.safeJson(res);
     const orders = data?.orders || [];
     if (!orders.length) {
       notifyBuyer("No orders found yet.", "info");

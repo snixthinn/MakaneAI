@@ -661,7 +661,7 @@
     try {
         const res = await fetch('/api/auth/session', { credentials: 'same-origin' });
         if (res.ok) {
-            const data = await res.json();
+            const data = await window.safeJson(res);
             if (data && data.ok && data.user) {
                 localStorage.setItem('makan_user', JSON.stringify(data.user));
                 window.location.href = (data.user.role === 'seller') ? 'seller.html' : 'index.html';
@@ -806,7 +806,7 @@ async function handleLogin(e) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
         });
-        const data = await res.json();
+        const data = await window.safeJson(res);
 
         if (!res.ok || !data.ok) {
             setLoading('login-btn', false, 'Sign In');
@@ -872,7 +872,7 @@ async function handleRegister(e) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, password })
         });
-        const data = await res.json();
+        const data = await window.safeJson(res);
 
         if (!res.ok || !data.ok) {
             setLoading('register-btn', false, 'Create Account');
