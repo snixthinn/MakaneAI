@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Makan.ai</title>
     <script src="preferences.js"></script>
     <script src="vendor/tailwindcss.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --bg-dark: #030717;
@@ -20,7 +22,11 @@
             --glass-border: rgba(0, 242, 254, 0.18);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -45,70 +51,136 @@
 
         /* ── Animated orbs (moving blurred objects) ── */
         .orb {
-            position: fixed; border-radius: 50%;
-            pointer-events: none; z-index: 0;
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
             will-change: transform;
         }
+
         .orb-1 {
-            width: 540px; height: 540px;
+            width: 540px;
+            height: 540px;
             background: radial-gradient(circle, #0284c7 0%, #0077b6 65%, transparent 100%);
-            top: -160px; left: -140px;
-            filter: blur(100px); opacity: 0.38;
+            top: -160px;
+            left: -140px;
+            filter: blur(100px);
+            opacity: 0.38;
             animation: floatOrb1 16s ease-in-out infinite alternate;
         }
+
         .orb-2 {
-            width: 460px; height: 460px;
+            width: 460px;
+            height: 460px;
             background: radial-gradient(circle, #00f2fe 0%, #0ea5e9 60%, transparent 100%);
-            bottom: -130px; right: -100px;
-            filter: blur(95px); opacity: 0.35;
+            bottom: -130px;
+            right: -100px;
+            filter: blur(95px);
+            opacity: 0.35;
             animation: floatOrb2 14s ease-in-out infinite alternate;
         }
+
         .orb-3 {
-            width: 340px; height: 340px;
+            width: 340px;
+            height: 340px;
             background: radial-gradient(circle, #38bdf8 0%, #0284c7 70%, transparent 100%);
-            top: 45%; left: 70%;
-            filter: blur(85px); opacity: 0.26;
+            top: 45%;
+            left: 70%;
+            filter: blur(85px);
+            opacity: 0.26;
             animation: floatOrb3 18s ease-in-out infinite alternate;
         }
+
         .orb-4 {
-            width: 300px; height: 300px;
+            width: 300px;
+            height: 300px;
             background: radial-gradient(circle, #00e5ff 0%, #0077b6 80%, transparent 100%);
-            bottom: 12%; left: 6%;
-            filter: blur(80px); opacity: 0.3;
+            bottom: 12%;
+            left: 6%;
+            filter: blur(80px);
+            opacity: 0.3;
             animation: floatOrb4 13s ease-in-out infinite alternate;
         }
+
         .orb-5 {
-            width: 220px; height: 220px;
+            width: 220px;
+            height: 220px;
             background: radial-gradient(circle, #22d3ee 0%, #38bdf8 70%, transparent 100%);
-            top: 15%; right: 15%;
-            filter: blur(75px); opacity: 0.24;
+            top: 15%;
+            right: 15%;
+            filter: blur(75px);
+            opacity: 0.24;
             animation: floatOrb5 11s ease-in-out infinite alternate;
         }
 
         @keyframes floatOrb1 {
-            0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
-            50%  { transform: translate(70px, 90px) scale(1.12) rotate(45deg); }
-            100% { transform: translate(-30px, 130px) scale(0.95) rotate(90deg); }
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(70px, 90px) scale(1.12) rotate(45deg);
+            }
+
+            100% {
+                transform: translate(-30px, 130px) scale(0.95) rotate(90deg);
+            }
         }
+
         @keyframes floatOrb2 {
-            0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
-            50%  { transform: translate(-90px, -70px) scale(1.16) rotate(-50deg); }
-            100% { transform: translate(-50px, -120px) scale(0.92) rotate(-100deg); }
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(-90px, -70px) scale(1.16) rotate(-50deg);
+            }
+
+            100% {
+                transform: translate(-50px, -120px) scale(0.92) rotate(-100deg);
+            }
         }
+
         @keyframes floatOrb3 {
-            0%   { transform: translate(0, 0) scale(1); }
-            50%  { transform: translate(-80px, 60px) scale(1.22); }
-            100% { transform: translate(40px, -70px) scale(0.85); }
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-80px, 60px) scale(1.22);
+            }
+
+            100% {
+                transform: translate(40px, -70px) scale(0.85);
+            }
         }
+
         @keyframes floatOrb4 {
-            0%   { transform: translate(0, 0) scale(1); }
-            50%  { transform: translate(90px, -80px) scale(1.18); }
-            100% { transform: translate(130px, 50px) scale(0.9); }
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(90px, -80px) scale(1.18);
+            }
+
+            100% {
+                transform: translate(130px, 50px) scale(0.9);
+            }
         }
+
         @keyframes floatOrb5 {
-            0%   { transform: translate(0, 0) scale(1); }
-            50%  { transform: translate(-60px, 70px) scale(1.25); }
-            100% { transform: translate(70px, -50px) scale(0.8); }
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-60px, 70px) scale(1.25);
+            }
+
+            100% {
+                transform: translate(70px, -50px) scale(0.8);
+            }
         }
 
         /* ── Reusable Animated Sea-Cyan Gradient Text ── */
@@ -129,6 +201,7 @@
             position: relative;
             z-index: 10;
         }
+
         .hero-logo {
             font-size: 2.6rem;
             font-weight: 800;
@@ -142,17 +215,28 @@
             animation: gradientShift 4.5s ease-in-out infinite;
             filter: drop-shadow(0 0 24px rgba(0, 242, 254, 0.35));
         }
+
         @keyframes gradientShift {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
+
         .hero-dot {
             -webkit-text-fill-color: transparent;
             background: linear-gradient(135deg, #00f2fe, #38bdf8);
             -webkit-background-clip: text;
             background-clip: text;
         }
+
         .hero-tagline {
             font-size: 0.62rem;
             color: rgba(56, 189, 248, 0.5);
@@ -181,9 +265,17 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.1);
             animation: cardIn 0.55s cubic-bezier(0.175, 0.885, 0.32, 1) forwards;
         }
+
         @keyframes cardIn {
-            from { opacity: 0; transform: translateY(28px) scale(0.96); }
-            to   { opacity: 1; transform: translateY(0)   scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         /* ── Role hint badge ── */
@@ -200,34 +292,61 @@
             animation: fadeSlideIn 0.3s ease;
             transition: all 0.3s ease;
         }
-        .role-hint.buyer  { background: rgba(2, 132, 199, 0.14); border-color: rgba(0, 242, 254, 0.35); color: #38bdf8; }
-        .role-hint.seller { background: rgba(0, 242, 254, 0.14); border-color: rgba(0, 242, 254, 0.5);  color: #00f2fe; }
+
+        .role-hint.buyer {
+            background: rgba(2, 132, 199, 0.14);
+            border-color: rgba(0, 242, 254, 0.35);
+            color: #38bdf8;
+        }
+
+        .role-hint.seller {
+            background: rgba(0, 242, 254, 0.14);
+            border-color: rgba(0, 242, 254, 0.5);
+            color: #00f2fe;
+        }
 
         /* ── Inputs ── */
-        .input-group { position: relative; margin-bottom: 1rem; }
-        .input-label {
-            font-size: 0.62rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 1.2px;
-            color: rgba(56, 189, 248, 0.6); display: block; margin-bottom: 0.45rem;
+        .input-group {
+            position: relative;
+            margin-bottom: 1rem;
         }
+
+        .input-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: rgba(56, 189, 248, 0.6);
+            display: block;
+            margin-bottom: 0.45rem;
+        }
+
         .input-field {
             width: 100%;
-            background: rgba(255,255,255,0.04);
+            background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(0, 242, 254, 0.15);
             border-radius: 0.875rem;
             padding: 0.9rem 1rem;
-            color: white; font-size: 0.9rem;
+            color: white;
+            font-size: 0.9rem;
             font-family: 'Plus Jakarta Sans', sans-serif;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
+
         .input-field:focus {
             border-color: rgba(0, 242, 254, 0.7);
             background: rgba(0, 242, 254, 0.05);
             box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.16), 0 0 20px rgba(0, 242, 254, 0.15);
         }
-        .input-field::placeholder { color: rgba(255,255,255,0.22); }
-        .input-field.has-toggle { padding-right: 3rem; }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.22);
+        }
+
+        .input-field.has-toggle {
+            padding-right: 3rem;
+        }
 
         /* ── Password toggle (SVG eye icon) ── */
         .pw-toggle {
@@ -235,7 +354,8 @@
             right: 0.9rem;
             top: 50%;
             transform: translateY(-50%);
-            margin-top: 11px; /* offset for label height */
+            margin-top: 11px;
+            /* offset for label height */
             cursor: pointer;
             color: rgba(56, 189, 248, 0.45);
             transition: color 0.2s ease;
@@ -246,38 +366,75 @@
             border: none;
             outline: none;
         }
-        .pw-toggle:hover { color: #00f2fe; }
-        .pw-toggle svg  { width: 18px; height: 18px; }
-        .eye-open  { display: block; }
-        .eye-shut  { display: none; }
+
+        .pw-toggle:hover {
+            color: #00f2fe;
+        }
+
+        .pw-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .eye-open {
+            display: block;
+        }
+
+        .eye-shut {
+            display: none;
+        }
 
         /* ── Submit button ── */
         .btn-submit {
-            width: 100%; padding: 1rem;
+            width: 100%;
+            padding: 1rem;
             background: linear-gradient(135deg, #0284c7 0%, #00f2fe 100%);
-            color: #ffffff; font-size: 0.92rem;
-            font-weight: 800; letter-spacing: 0.5px;
-            border: none; border-radius: 0.875rem;
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            border: none;
+            border-radius: 0.875rem;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
-            position: relative; overflow: hidden; margin-top: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0.5rem;
             font-family: 'Plus Jakarta Sans', sans-serif;
             text-shadow: 0 1px 2px rgba(0, 20, 40, 0.3);
         }
+
         .btn-submit::before {
-            content: ''; position: absolute;
-            top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
             transition: left 0.5s ease;
         }
-        .btn-submit:hover::before { left: 100%; }
-        .btn-submit:hover  {
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
             transform: translateY(-1px);
             box-shadow: 0 6px 16px rgba(2, 132, 199, 0.38);
         }
-        .btn-submit:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25); }
-        .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .btn-submit:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
 
         /* ── Tabs ── */
         .auth-tabs {
@@ -285,25 +442,32 @@
             background: rgba(2, 132, 199, 0.08);
             border: 1px solid rgba(0, 242, 254, 0.12);
             border-radius: 0.875rem;
-            padding: 4px; gap: 4px;
+            padding: 4px;
+            gap: 4px;
             margin-bottom: 1.4rem;
         }
+
         .auth-tab {
-            flex: 1; padding: 0.65rem 0.5rem;
+            flex: 1;
+            padding: 0.65rem 0.5rem;
             border-radius: 0.6rem;
-            font-size: 0.75rem; font-weight: 700;
-            text-align: center; cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
             transition: all 0.25s ease;
-            color: rgba(255,255,255,0.45);
-            border: none; background: none;
+            color: rgba(255, 255, 255, 0.45);
+            border: none;
+            background: none;
             font-family: 'Plus Jakarta Sans', sans-serif;
             letter-spacing: 0.3px;
         }
+
         .auth-tab.active {
             background: rgba(0, 242, 254, 0.16);
             color: #00f2fe;
             border: 1px solid rgba(0, 242, 254, 0.32);
-            box-shadow: 0 0 16px rgba(0, 242, 254, 0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
         /* ── Form panels with slide animation ── */
@@ -311,42 +475,86 @@
             overflow: hidden;
             transition: opacity 0.25s ease, transform 0.25s ease;
         }
+
         .form-panel.hidden {
             display: none;
         }
+
         .form-panel.slide-in {
             animation: panelIn 0.28s ease forwards;
         }
+
         @keyframes panelIn {
-            from { opacity: 0; transform: translateX(12px); }
-            to   { opacity: 1; transform: translateX(0); }
+            from {
+                opacity: 0;
+                transform: translateX(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         /* ── Messages ── */
         .msg-box {
-            padding: 0.75rem 1rem; border-radius: 0.75rem;
-            font-size: 0.8rem; font-weight: 600;
-            margin-top: 0.75rem; display: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            display: none;
             animation: fadeSlideIn 0.3s ease;
         }
-        .msg-error   { background: rgba(239,68,68,0.12);  border: 1px solid rgba(239,68,68,0.3);  color: #f87171; }
-        .msg-success { background: rgba(34,197,94,0.12);  border: 1px solid rgba(34,197,94,0.3);  color: #4ade80; }
-        .msg-info    { background: rgba(0,242,254,0.12); border: 1px solid rgba(0,242,254,0.35); color: #38bdf8; }
+
+        .msg-error {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        .msg-success {
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+
+        .msg-info {
+            background: rgba(0, 242, 254, 0.12);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            color: #38bdf8;
+        }
 
         @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(-6px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ── Spinner ── */
         .spinner {
-            display: inline-block; width: 16px; height: 16px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: #00f2fe; border-radius: 50%;
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #00f2fe;
+            border-radius: 50%;
             animation: spin 0.6s linear infinite;
-            vertical-align: middle; margin-right: 6px;
+            vertical-align: middle;
+            margin-right: 6px;
         }
-        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
 
         /* ── Seller-only note on register form ── */
         .seller-register-block {
@@ -363,7 +571,7 @@
         .demo-pill {
             display: inline-block;
             font-size: 0.68rem;
-            color: rgba(255,255,255,0.45);
+            color: rgba(255, 255, 255, 0.45);
             background: rgba(2, 132, 199, 0.08);
             border: 1px solid rgba(0, 242, 254, 0.16);
             padding: 6px 12px;
@@ -377,14 +585,16 @@
         .toggle-link {
             text-align: center;
             font-size: 0.75rem;
-            color: rgba(255,255,255,0.4);
+            color: rgba(255, 255, 255, 0.4);
             margin-top: 1.4rem;
         }
+
         .toggle-link span {
             cursor: pointer;
             font-weight: 700;
             transition: all 0.2s ease;
         }
+
         .toggle-link span:hover {
             filter: brightness(1.2);
             text-decoration: underline;
@@ -394,7 +604,7 @@
         .footer-note {
             text-align: center;
             font-size: 0.68rem;
-            color: rgba(255,255,255,0.3);
+            color: rgba(255, 255, 255, 0.3);
             margin-top: 1.25rem;
         }
 
@@ -407,13 +617,27 @@
 
         /* ── Responsive ── */
         @media (max-width: 480px) {
-            body { padding: 3.75rem 0.75rem 1.5rem; }
-            .login-card { padding: 2rem 1.4rem; border-radius: 1.5rem; max-width: 400px; }
-            .hero-logo  { font-size: 2.2rem; }
+            body {
+                padding: 3.75rem 0.75rem 1.5rem;
+            }
+
+            .login-card {
+                padding: 2rem 1.4rem;
+                border-radius: 1.5rem;
+                max-width: 400px;
+            }
+
+            .hero-logo {
+                font-size: 2.2rem;
+            }
         }
+
         @media (max-width: 360px) {
-            .login-card { padding: 1.6rem 1.1rem; }
+            .login-card {
+                padding: 1.6rem 1.1rem;
+            }
         }
+
         /* Top-right Theme & Language floating bar */
         .login-prefs-bar {
             position: fixed;
@@ -424,6 +648,7 @@
             align-items: center;
             gap: 8px;
         }
+
         .login-pref-btn {
             display: inline-flex;
             align-items: center;
@@ -440,463 +665,501 @@
             transition: all 0.2s ease;
             font-family: inherit;
         }
+
         .login-pref-btn:hover {
             background: rgba(0, 242, 254, 0.2);
             border-color: rgba(0, 242, 254, 0.6);
             color: #ffffff;
         }
+
         html[data-theme="light"] body {
             background: #f0f9ff !important;
             color: #0f172a !important;
         }
-        html[data-theme="light"] .orb { opacity: 0.14; }
+
+        html[data-theme="light"] .orb {
+            opacity: 0.14;
+        }
+
         html[data-theme="light"] .login-pref-btn {
             background: rgba(255, 255, 255, 0.9);
             border-color: rgba(2, 132, 199, 0.3);
             color: #0369a1;
             box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
         }
+
         html[data-theme="light"] .login-pref-btn:hover {
             background: rgba(2, 132, 199, 0.14);
             color: #0f172a;
         }
+
         html[data-theme="light"] .hero-logo {
             color: #0f172a;
         }
+
         html[data-theme="light"] .hero-tagline {
             color: #475569;
         }
+
         html[data-theme="light"] .login-card {
             background: rgba(255, 255, 255, 0.92);
             border-color: rgba(2, 132, 199, 0.22);
             box-shadow: 0 20px 50px rgba(2, 132, 199, 0.12);
         }
+
         html[data-theme="light"] .auth-tabs {
             background: #f1f5f9;
             border-color: rgba(2, 132, 199, 0.18);
         }
+
         html[data-theme="light"] .auth-tab {
             color: #64748b;
         }
+
         html[data-theme="light"] .auth-tab.active {
             background: linear-gradient(135deg, #0284c7, #00f2fe);
             color: #ffffff;
         }
+
         html[data-theme="light"] .input-label {
             color: #334155;
         }
+
         html[data-theme="light"] .input-field {
             background: #f8fafc;
             border-color: rgba(2, 132, 199, 0.22);
             color: #0f172a;
         }
+
         html[data-theme="light"] .input-field::placeholder {
             color: #94a3b8;
         }
+
         html[data-theme="light"] .demo-pill,
         html[data-theme="light"] .toggle-link,
         html[data-theme="light"] .footer-note {
             color: #475569;
         }
+
         html[data-theme="light"] .demo-pill {
             background: rgba(2, 132, 199, 0.06);
             border-color: rgba(2, 132, 199, 0.2);
         }
+
         html[data-theme="light"] .divider {
             border-top-color: rgba(2, 132, 199, 0.14);
         }
     </style>
 </head>
+
 <body>
 
-<div class="login-prefs-bar">
-    <button type="button" class="login-pref-btn" data-theme-toggle onclick="MakanPrefs.toggleTheme()">☀️</button>
-    <button type="button" class="login-pref-btn" data-lang-toggle onclick="MakanPrefs.toggleLang()">🌐 EN</button>
-</div>
-
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-<div class="orb orb-4"></div>
-<div class="orb orb-5"></div>
-
-<!-- Hero / Logo -->
-<div class="hero">
-    <div class="hero-logo">makan<span class="hero-dot">.ai</span></div>
-    <p class="hero-tagline" data-i18n="tagline">Premium Digital Concierge</p>
-</div>
-
-<div class="login-card">
-
-    <!-- Sign In / Register tabs -->
-    <div class="auth-tabs">
-        <button class="auth-tab active" id="tab-login"    onclick="switchTab('login')" data-i18n="tab_login">Sign In</button>
-        <button class="auth-tab"        id="tab-register" onclick="switchTab('register')" data-i18n="tab_register">Create Account</button>
+    <div class="login-prefs-bar">
+        <button type="button" class="login-pref-btn" data-theme-toggle onclick="MakanPrefs.toggleTheme()">☀️</button>
+        <button type="button" class="login-pref-btn" data-lang-toggle onclick="MakanPrefs.toggleLang()">🌐 EN</button>
     </div>
 
-    <!-- Dynamic role hint (shown after email is typed) -->
-    <div class="role-hint" id="role-hint">
-        <span id="role-hint-icon"></span>
-        <span id="role-hint-text"></span>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+
+    <!-- Hero / Logo -->
+    <div class="hero">
+        <div class="hero-logo">makan<span class="hero-dot">.ai</span></div>
+        <p class="hero-tagline" data-i18n="tagline">Premium Digital Concierge</p>
     </div>
 
-    <!-- ===== LOGIN FORM ===== -->
-    <form id="login-form" class="form-panel" onsubmit="handleLogin(event)">
-        <div class="input-group">
-            <label class="input-label" for="login-email" data-i18n="email_label">Email Address</label>
-            <input type="email" id="login-email" class="input-field"
-                   placeholder="your@email.com" required autocomplete="email"
-                   oninput="detectRoleFromEmail(this.value, 'login')">
-        </div>
-        <div class="input-group">
-            <label class="input-label" for="login-password" data-i18n="password_label">Password</label>
-            <input type="password" id="login-password" class="input-field has-toggle"
-                   placeholder="••••••••" required autocomplete="current-password">
-            <button type="button" class="pw-toggle" onclick="togglePw('login-password', this)" aria-label="Toggle password visibility">
-                <!-- Eye open -->
-                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                    <circle cx="12" cy="12" r="3"/>
-                </svg>
-                <!-- Eye shut -->
-                <svg class="eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                    <line x1="1" y1="1" x2="23" y2="23"/>
-                </svg>
-            </button>
+    <div class="login-card">
+
+        <!-- Sign In / Register tabs -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchTab('login')" data-i18n="tab_login">Sign
+                In</button>
+            <button class="auth-tab" id="tab-register" onclick="switchTab('register')" data-i18n="tab_register">Create
+                Account</button>
         </div>
 
-        <button type="submit" class="btn-submit" id="login-btn" data-i18n="btn_login">Sign In</button>
-        <div class="msg-box msg-error"   id="login-error"></div>
-        <div class="msg-box msg-success" id="login-success"></div>
-
-        <div class="toggle-link">
-            <span data-i18n="no_account">Don't have an account?</span> <span class="sea-cyan-gradient-text" onclick="switchTab('register')" data-i18n="create_here">Create Account →</span>
+        <!-- Dynamic role hint (shown after email is typed) -->
+        <div class="role-hint" id="role-hint">
+            <span id="role-hint-icon"></span>
+            <span id="role-hint-text"></span>
         </div>
-    </form>
 
-    <!-- ===== REGISTER FORM ===== -->
-    <form id="register-form" class="form-panel hidden" onsubmit="handleRegister(event)">
-
-        <!-- Shown for normal buyer emails -->
-        <div id="buyer-register-fields">
+        <!-- ===== LOGIN FORM ===== -->
+        <form id="login-form" class="form-panel" onsubmit="handleLogin(event)">
             <div class="input-group">
-                <label class="input-label" for="reg-name" data-i18n="full_name_label">Full Name</label>
-                <input type="text" id="reg-name" class="input-field" placeholder="Your full name">
+                <label class="input-label" for="login-email" data-i18n="email_label">Email Address</label>
+                <input type="email" id="login-email" class="input-field" placeholder="your@email.com" required
+                    autocomplete="email" oninput="detectRoleFromEmail(this.value, 'login')">
             </div>
             <div class="input-group">
-                <label class="input-label" for="reg-email" data-i18n="email_label">Email Address</label>
-                <input type="email" id="reg-email" class="input-field"
-                       placeholder="your@gmail.com" autocomplete="email"
-                       oninput="detectRoleFromEmail(this.value, 'register')">
-            </div>
-            <div class="input-group">
-                <label class="input-label" for="reg-password" data-i18n="password_label">Password</label>
-                <input type="password" id="reg-password" class="input-field has-toggle"
-                       placeholder="Min. 6 characters" autocomplete="new-password">
-                <button type="button" class="pw-toggle" onclick="togglePw('reg-password', this)" aria-label="Toggle password visibility">
-                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                        <circle cx="12" cy="12" r="3"/>
+                <label class="input-label" for="login-password" data-i18n="password_label">Password</label>
+                <input type="password" id="login-password" class="input-field has-toggle" placeholder="••••••••"
+                    required autocomplete="current-password">
+                <button type="button" class="pw-toggle" onclick="togglePw('login-password', this)"
+                    aria-label="Toggle password visibility">
+                    <!-- Eye open -->
+                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
                     </svg>
-                    <svg class="eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                        <line x1="1" y1="1" x2="23" y2="23"/>
+                    <!-- Eye shut -->
+                    <svg class="eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                        <line x1="1" y1="1" x2="23" y2="23" />
                     </svg>
                 </button>
             </div>
-            <div class="input-group">
-                <label class="input-label" for="reg-confirm" data-i18n="confirm_pw_label">Confirm Password</label>
-                <input type="password" id="reg-confirm" class="input-field has-toggle"
-                       placeholder="Re-enter password" autocomplete="new-password">
-                <button type="button" class="pw-toggle" onclick="togglePw('reg-confirm', this)" aria-label="Toggle confirm password visibility">
-                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                        <circle cx="12" cy="12" r="3"/>
-                    </svg>
-                    <svg class="eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                        <line x1="1" y1="1" x2="23" y2="23"/>
-                    </svg>
-                </button>
+
+            <button type="submit" class="btn-submit" id="login-btn" data-i18n="btn_login">Sign In</button>
+            <div class="msg-box msg-error" id="login-error"></div>
+            <div class="msg-box msg-success" id="login-success"></div>
+
+            <div class="toggle-link">
+                <span data-i18n="no_account">Don't have an account?</span> <span class="sea-cyan-gradient-text"
+                    onclick="switchTab('register')" data-i18n="create_here">Create Account →</span>
             </div>
-            <button type="submit" class="btn-submit" id="register-btn" data-i18n="btn_register">Create Account</button>
-        </div>
+        </form>
 
-        <!-- Shown when @admin.com email is detected on register tab -->
-        <div class="seller-register-block" id="seller-register-block">
-            <div style="font-size:2rem; margin-bottom:0.75rem;">🔒</div>
-            <p class="sea-cyan-gradient-text" style="font-size:0.88rem; font-weight:800; margin-bottom:0.5rem;">
-                Seller Account Registration Restricted
-            </p>
-            <p style="font-size:0.75rem; color:rgba(255,255,255,0.5); line-height:1.6;">
-                Seller accounts (<code class="sea-cyan-gradient-text" style="font-weight:800;">@admin.com</code>) can only be created<br>
-                by an existing seller from within the<br>
-                <strong class="sea-cyan-gradient-text" style="font-weight:800;">Seller Dashboard</strong>.
-            </p>
-            <p style="font-size:0.72rem; color:rgba(255,255,255,0.4); margin-top:0.75rem;">
-                Already have a seller account?
-                <span class="sea-cyan-gradient-text" style="cursor:pointer; font-weight:800;"
-                      onclick="switchTab('login')">Sign in here →</span>
-            </p>
-        </div>
+        <!-- ===== REGISTER FORM ===== -->
+        <form id="register-form" class="form-panel hidden" onsubmit="handleRegister(event)">
 
-        <div class="msg-box msg-error"   id="register-error"></div>
-        <div class="msg-box msg-success" id="register-success"></div>
+            <!-- Shown for normal buyer emails -->
+            <div id="buyer-register-fields">
+                <div class="input-group">
+                    <label class="input-label" for="reg-name" data-i18n="full_name_label">Full Name</label>
+                    <input type="text" id="reg-name" class="input-field" placeholder="Your full name">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="reg-email" data-i18n="email_label">Email Address</label>
+                    <input type="email" id="reg-email" class="input-field" placeholder="your@gmail.com"
+                        autocomplete="email" oninput="detectRoleFromEmail(this.value, 'register')">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="reg-password" data-i18n="password_label">Password</label>
+                    <input type="password" id="reg-password" class="input-field has-toggle"
+                        placeholder="Min. 6 characters" autocomplete="new-password">
+                    <button type="button" class="pw-toggle" onclick="togglePw('reg-password', this)"
+                        aria-label="Toggle password visibility">
+                        <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <svg class="eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="reg-confirm" data-i18n="confirm_pw_label">Confirm Password</label>
+                    <input type="password" id="reg-confirm" class="input-field has-toggle"
+                        placeholder="Re-enter password" autocomplete="new-password">
+                    <button type="button" class="pw-toggle" onclick="togglePw('reg-confirm', this)"
+                        aria-label="Toggle confirm password visibility">
+                        <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <svg class="eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                    </button>
+                </div>
+                <button type="submit" class="btn-submit" id="register-btn" data-i18n="btn_register">Create
+                    Account</button>
+            </div>
 
-        <div class="toggle-link">
-            <span data-i18n="have_account">Already have an account?</span> <span class="sea-cyan-gradient-text" onclick="switchTab('login')" data-i18n="signin_here">Sign In →</span>
-        </div>
-    </form>
+            <!-- Shown when @admin.com email is detected on register tab -->
+            <div class="seller-register-block" id="seller-register-block">
+                <div style="font-size:2rem; margin-bottom:0.75rem;">🔒</div>
+                <p class="sea-cyan-gradient-text" style="font-size:0.88rem; font-weight:800; margin-bottom:0.5rem;">
+                    Seller Account Registration Restricted
+                </p>
+                <p style="font-size:0.75rem; color:rgba(255,255,255,0.5); line-height:1.6;">
+                    Seller accounts (<code class="sea-cyan-gradient-text" style="font-weight:800;">@admin.com</code>)
+                    can only be created<br>
+                    by an existing seller from within the<br>
+                    <strong class="sea-cyan-gradient-text" style="font-weight:800;">Seller Dashboard</strong>.
+                </p>
+                <p style="font-size:0.72rem; color:rgba(255,255,255,0.4); margin-top:0.75rem;">
+                    Already have a seller account?
+                    <span class="sea-cyan-gradient-text" style="cursor:pointer; font-weight:800;"
+                        onclick="switchTab('login')">Sign in here →</span>
+                </p>
+            </div>
 
-    <hr class="divider">
-    <p class="footer-note">
-        All accounts stored securely in <span class="sea-cyan-gradient-text" style="font-weight:800;">Firestore Database</span>
-    </p>
-</div>
+            <div class="msg-box msg-error" id="register-error"></div>
+            <div class="msg-box msg-success" id="register-success"></div>
 
-<!-- Session Cookie Check -->
-<script>
-(async function verifyExistingSession() {
-    try {
-        const res = await fetch('/api/auth/session', { credentials: 'same-origin' });
-        if (res.ok) {
-            const data = await window.safeJson(res);
-            if (data && data.ok && data.user) {
-                localStorage.setItem('makan_user', JSON.stringify(data.user));
-                window.location.href = (data.user.role === 'seller') ? 'seller.html' : 'index.html';
+            <div class="toggle-link">
+                <span data-i18n="have_account">Already have an account?</span> <span class="sea-cyan-gradient-text"
+                    onclick="switchTab('login')" data-i18n="signin_here">Sign In →</span>
+            </div>
+        </form>
+
+        <hr class="divider">
+        <p class="footer-note">
+            All accounts stored securely in <span class="sea-cyan-gradient-text" style="font-weight:800;">Firestore
+                Database</span>
+        </p>
+    </div>
+
+    <!-- Session Cookie Check -->
+    <script>
+        (async function verifyExistingSession() {
+            try {
+                const res = await fetch('/api/auth/session', { credentials: 'same-origin' });
+                if (res.ok) {
+                    const data = await window.safeJson(res);
+                    if (data && data.ok && data.user) {
+                        localStorage.setItem('makan_user', JSON.stringify(data.user));
+                        window.location.href = (data.user.role === 'seller') ? 'seller.html' : 'index.html';
+                        return;
+                    }
+                }
+                localStorage.removeItem('makan_user');
+            } catch (e) {
+                // Offline / local static fallback
+            }
+        })();
+    </script>
+
+    <script>
+        /* =====================================================
+           HELPERS
+        ===================================================== */
+        let currentTab = 'login';
+
+        function getRoleFromEmail(email) {
+            return email.trim().toLowerCase().endsWith('@admin.com') ? 'seller' : 'buyer';
+        }
+
+        function redirectByRole(role) {
+            window.location.href = (role === 'seller') ? 'seller.html' : 'index.html';
+        }
+
+        /* =====================================================
+           UI — ROLE HINT BADGE
+        ===================================================== */
+        function detectRoleFromEmail(email, formContext) {
+            const hintEl = document.getElementById('role-hint');
+            const hintIcon = document.getElementById('role-hint-icon');
+            const hintText = document.getElementById('role-hint-text');
+
+            if (formContext === 'register') {
+                const isSeller = email.trim().toLowerCase().endsWith('@admin.com');
+                document.getElementById('buyer-register-fields').style.display = isSeller ? 'none' : 'block';
+                document.getElementById('seller-register-block').style.display = isSeller ? 'block' : 'none';
+            }
+
+            if (!email || !email.includes('@')) {
+                hintEl.style.display = 'none';
                 return;
             }
-        }
-        localStorage.removeItem('makan_user');
-    } catch (e) {
-        // Offline / local static fallback
-    }
-})();
-</script>
 
-<script>
-/* =====================================================
-   HELPERS
-===================================================== */
-let currentTab = 'login';
+            const role = getRoleFromEmail(email);
+            hintEl.className = 'role-hint ' + role;
 
-function getRoleFromEmail(email) {
-    return email.trim().toLowerCase().endsWith('@admin.com') ? 'seller' : 'buyer';
-}
-
-function redirectByRole(role) {
-    window.location.href = (role === 'seller') ? 'seller.html' : 'index.html';
-}
-
-/* =====================================================
-   UI — ROLE HINT BADGE
-===================================================== */
-function detectRoleFromEmail(email, formContext) {
-    const hintEl    = document.getElementById('role-hint');
-    const hintIcon  = document.getElementById('role-hint-icon');
-    const hintText  = document.getElementById('role-hint-text');
-
-    if (formContext === 'register') {
-        const isSeller = email.trim().toLowerCase().endsWith('@admin.com');
-        document.getElementById('buyer-register-fields').style.display = isSeller ? 'none'  : 'block';
-        document.getElementById('seller-register-block').style.display = isSeller ? 'block' : 'none';
-    }
-
-    if (!email || !email.includes('@')) {
-        hintEl.style.display = 'none';
-        return;
-    }
-
-    const role = getRoleFromEmail(email);
-    hintEl.className = 'role-hint ' + role;
-
-    if (role === 'seller') {
-        hintIcon.textContent = '🍳';
-        hintText.textContent = 'Seller account detected — you\'ll be directed to the Seller Dashboard';
-    } else {
-        hintIcon.textContent = '🛍️';
-        hintText.textContent = 'Buyer account — you\'ll be directed to the main ordering page';
-    }
-    hintEl.style.display = 'flex';
-}
-
-/* =====================================================
-   UI — TAB SWITCHER (with slide animation)
-===================================================== */
-function switchTab(tab) {
-    currentTab = tab;
-    document.getElementById('tab-login').classList.toggle('active',    tab === 'login');
-    document.getElementById('tab-register').classList.toggle('active', tab === 'register');
-
-    const loginForm    = document.getElementById('login-form');
-    const registerForm = document.getElementById('register-form');
-
-    if (tab === 'login') {
-        registerForm.classList.add('hidden');
-        loginForm.classList.remove('hidden');
-        loginForm.classList.add('slide-in');
-        setTimeout(() => loginForm.classList.remove('slide-in'), 300);
-    } else {
-        loginForm.classList.add('hidden');
-        registerForm.classList.remove('hidden');
-        registerForm.classList.add('slide-in');
-        setTimeout(() => registerForm.classList.remove('slide-in'), 300);
-    }
-
-    document.getElementById('role-hint').style.display = 'none';
-    clearMessages();
-}
-
-/* =====================================================
-   UI — PASSWORD TOGGLE (SVG eye icon)
-===================================================== */
-function togglePw(inputId, btn) {
-    const input = document.getElementById(inputId);
-    const isHidden = input.type === 'password';
-    input.type = isHidden ? 'text' : 'password';
-    const eyeOpen = btn.querySelector('.eye-open');
-    const eyeShut = btn.querySelector('.eye-shut');
-    if (eyeOpen && eyeShut) {
-        eyeOpen.style.display = isHidden ? 'none'  : 'block';
-        eyeShut.style.display = isHidden ? 'block' : 'none';
-    }
-}
-
-function clearMessages() {
-    ['login-error','login-success','register-error','register-success'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { el.style.display = 'none'; el.textContent = ''; }
-    });
-}
-
-function showMsg(id, msg) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent  = msg;
-    el.style.display = 'block';
-}
-
-function setLoading(btnId, loading, label) {
-    const btn = document.getElementById(btnId);
-    if (!btn) return;
-    btn.disabled = loading;
-    btn.innerHTML = loading
-        ? '<span class="spinner"></span> Please wait...'
-        : (label || 'Submit');
-}
-
-/* =====================================================
-   LOGIN — Cookie-based Session Authentication (/api/auth/login)
-===================================================== */
-async function handleLogin(e) {
-    e.preventDefault();
-    clearMessages();
-
-    const email    = document.getElementById('login-email').value.trim().toLowerCase();
-    const password = document.getElementById('login-password').value;
-    const role     = getRoleFromEmail(email);
-
-    setLoading('login-btn', true, 'Sign In');
-
-    try {
-        const res = await fetch('/api/auth/login', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
-        });
-        const data = await window.safeJson(res);
-
-        if (!res.ok || !data.ok) {
-            setLoading('login-btn', false, 'Sign In');
-            showMsg('login-error', '❌ ' + (data.error || 'Login failed.'));
-            return;
+            if (role === 'seller') {
+                hintIcon.textContent = '🍳';
+                hintText.textContent = 'Seller account detected — you\'ll be directed to the Seller Dashboard';
+            } else {
+                hintIcon.textContent = '🛍️';
+                hintText.textContent = 'Buyer account — you\'ll be directed to the main ordering page';
+            }
+            hintEl.style.display = 'flex';
         }
 
-        const sessionUser = data.user;
-        localStorage.setItem('makan_user', JSON.stringify(sessionUser));
+        /* =====================================================
+           UI — TAB SWITCHER (with slide animation)
+        ===================================================== */
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-register').classList.toggle('active', tab === 'register');
 
-        const targetRole = sessionUser.role || role;
-        showMsg('login-success', `✅ Login successful! Redirecting to ${targetRole === 'seller' ? 'Seller Dashboard' : 'Menu'}...`);
-        setTimeout(() => redirectByRole(targetRole), 600);
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
 
-    } catch (err) {
-        setLoading('login-btn', false, 'Sign In');
-        showMsg('login-error', `❌ Error: ${err.message}`);
-    }
-}
+            if (tab === 'login') {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                loginForm.classList.add('slide-in');
+                setTimeout(() => loginForm.classList.remove('slide-in'), 300);
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                registerForm.classList.add('slide-in');
+                setTimeout(() => registerForm.classList.remove('slide-in'), 300);
+            }
 
-/* =====================================================
-   REGISTER — Creates Buyer Account & Sets Session Cookie
-===================================================== */
-async function handleRegister(e) {
-    e.preventDefault();
-    clearMessages();
-
-    const name     = document.getElementById('reg-name').value.trim();
-    const email    = document.getElementById('reg-email').value.trim().toLowerCase();
-    const password = document.getElementById('reg-password').value;
-    const confirm  = document.getElementById('reg-confirm').value;
-    const role     = getRoleFromEmail(email);
-
-    // Block seller registration on public login page
-    if (role === 'seller') {
-        showMsg('register-error', '🔒 Seller accounts (@admin.com) can only be created from inside the Seller Dashboard.');
-        return;
-    }
-
-    if (!name) {
-        showMsg('register-error', '❌ Please enter your full name.');
-        return;
-    }
-    if (!email || !email.includes('@')) {
-        showMsg('register-error', '❌ Please enter a valid email address.');
-        return;
-    }
-    if (password.length < 6) {
-        showMsg('register-error', '❌ Password minimal 6 karakter.');
-        return;
-    }
-    if (password !== confirm) {
-        showMsg('register-error', '❌ Password and Confirm Password do not match.');
-        return;
-    }
-
-    setLoading('register-btn', true, 'Create Account');
-
-    try {
-        const res = await fetch('/api/auth/register', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, password })
-        });
-        const data = await window.safeJson(res);
-
-        if (!res.ok || !data.ok) {
-            setLoading('register-btn', false, 'Create Account');
-            showMsg('register-error', '❌ ' + (data.error || 'Registration failed.'));
-            return;
+            document.getElementById('role-hint').style.display = 'none';
+            clearMessages();
         }
 
-        localStorage.setItem('makan_user', JSON.stringify(data.user));
-        showMsg('register-success', '✅ Account created! Redirecting...');
-        setTimeout(() => redirectByRole('buyer'), 700);
+        /* =====================================================
+           UI — PASSWORD TOGGLE (SVG eye icon)
+        ===================================================== */
+        function togglePw(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            const eyeOpen = btn.querySelector('.eye-open');
+            const eyeShut = btn.querySelector('.eye-shut');
+            if (eyeOpen && eyeShut) {
+                eyeOpen.style.display = isHidden ? 'none' : 'block';
+                eyeShut.style.display = isHidden ? 'block' : 'none';
+            }
+        }
 
-    } catch (err) {
-        setLoading('register-btn', false, 'Create Account');
-        showMsg('register-error', `❌ Error: ${err.message}`);
-    }
-}
+        function clearMessages() {
+            ['login-error', 'login-success', 'register-error', 'register-success'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.style.display = 'none'; el.textContent = ''; }
+            });
+        }
 
-// Expose globals
-window.handleLogin         = handleLogin;
-window.handleRegister      = handleRegister;
-window.detectRoleFromEmail = detectRoleFromEmail;
-window.switchTab           = switchTab;
-window.togglePw            = togglePw;
-</script>
+        function showMsg(id, msg) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+
+        function setLoading(btnId, loading, label) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.disabled = loading;
+            btn.innerHTML = loading
+                ? '<span class="spinner"></span> Please wait...'
+                : (label || 'Submit');
+        }
+
+        /* =====================================================
+           LOGIN — Cookie-based Session Authentication (/api/auth/login)
+        ===================================================== */
+        async function handleLogin(e) {
+            e.preventDefault();
+            clearMessages();
+
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const role = getRoleFromEmail(email);
+
+            setLoading('login-btn', true, 'Sign In');
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await window.safeJson(res);
+
+                if (!res.ok || !data.ok) {
+                    setLoading('login-btn', false, 'Sign In');
+                    showMsg('login-error', '❌ ' + (data.error || 'Login failed.'));
+                    return;
+                }
+
+                const sessionUser = data.user;
+                localStorage.setItem('makan_user', JSON.stringify(sessionUser));
+
+                const targetRole = sessionUser.role || role;
+                showMsg('login-success', `✅ Login successful! Redirecting to ${targetRole === 'seller' ? 'Seller Dashboard' : 'Menu'}...`);
+                setTimeout(() => redirectByRole(targetRole), 600);
+
+            } catch (err) {
+                setLoading('login-btn', false, 'Sign In');
+                showMsg('login-error', `❌ Error: ${err.message}`);
+            }
+        }
+
+        /* =====================================================
+           REGISTER — Creates Buyer Account & Sets Session Cookie
+        ===================================================== */
+        async function handleRegister(e) {
+            e.preventDefault();
+            clearMessages();
+
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const role = getRoleFromEmail(email);
+
+            // Block seller registration on public login page
+            if (role === 'seller') {
+                showMsg('register-error', '🔒 Seller accounts (@admin.com) can only be created from inside the Seller Dashboard.');
+                return;
+            }
+
+            if (!name) {
+                showMsg('register-error', '❌ Please enter your full name.');
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showMsg('register-error', '❌ Please enter a valid email address.');
+                return;
+            }
+            if (password.length < 6) {
+                showMsg('register-error', '❌ Password minimal 6 karakter.');
+                return;
+            }
+            if (password !== confirm) {
+                showMsg('register-error', '❌ Password and Confirm Password do not match.');
+                return;
+            }
+
+            setLoading('register-btn', true, 'Create Account');
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const data = await window.safeJson(res);
+
+                if (!res.ok || !data.ok) {
+                    setLoading('register-btn', false, 'Create Account');
+                    showMsg('register-error', '❌ ' + (data.error || 'Registration failed.'));
+                    return;
+                }
+
+                localStorage.setItem('makan_user', JSON.stringify(data.user));
+                showMsg('register-success', '✅ Account created! Redirecting...');
+                setTimeout(() => redirectByRole('buyer'), 700);
+
+            } catch (err) {
+                setLoading('register-btn', false, 'Create Account');
+                showMsg('register-error', `❌ Error: ${err.message}`);
+            }
+        }
+
+        // Expose globals
+        window.handleLogin = handleLogin;
+        window.handleRegister = handleRegister;
+        window.detectRoleFromEmail = detectRoleFromEmail;
+        window.switchTab = switchTab;
+        window.togglePw = togglePw;
+    </script>
 
 </body>
+
 </html>

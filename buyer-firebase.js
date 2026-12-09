@@ -43,14 +43,14 @@ async function verifySessionCookie() {
         applyBuyerNav(data.user);
       }
     }
-  } catch (_) {}
+  } catch (_) { }
 }
 
 // ── Sign-out helper ───────────────────────────────────────
-window.handleLogout = async function() {
+window.handleLogout = async function () {
   try {
     await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", keepalive: true });
-  } catch (_) {}
+  } catch (_) { }
   localStorage.removeItem("makan_user");
   window.location.href = "login.html";
 };
@@ -65,7 +65,7 @@ function buyerChatKey() {
 }
 
 function escapeChatHtml(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
 function notifyBuyer(msg, type = "info") {
@@ -91,8 +91,8 @@ function renderBuyerChatMessages(msgs) {
         <span class="text-[8px] text-gray-500 mb-0.5">${isBuyer ? "YOU" : "RESTAURANT"} · ${time}</span>
         <div class="px-3 py-2 rounded-xl max-w-[80%] text-sm
           ${isBuyer
-            ? "bg-gradient-to-r from-[#0284c7] to-[#00f2fe] text-white font-medium rounded-tr-sm shadow-md shadow-cyan-500/20"
-            : "bg-white/10 text-white rounded-tl-sm"}">
+        ? "bg-gradient-to-r from-[#0284c7] to-[#00f2fe] text-white font-medium rounded-tr-sm shadow-md shadow-cyan-500/20"
+        : "bg-white/10 text-white rounded-tl-sm"}">
           ${escapeChatHtml(m.text)}
         </div>
       </div>`;
@@ -112,10 +112,10 @@ async function fetchBuyerChat() {
     const data = await window.safeJson(res);
     const msgs = data?.chat?.messages || [];
     renderBuyerChatMessages(msgs);
-  } catch (_) {}
+  } catch (_) { }
 }
 
-window.openBuyerChat = function() {
+window.openBuyerChat = function () {
   const key = buyerChatKey();
   if (!key) { notifyBuyer("Please log in first.", "warning"); return; }
   const user = window.currentUser || {};
@@ -131,7 +131,7 @@ window.openBuyerChat = function() {
   buyerChatPollTimer = setInterval(fetchBuyerChat, 3000);
 };
 
-window.closeBuyerChat = function() {
+window.closeBuyerChat = function () {
   document.getElementById("buyerChatModal").classList.add("hidden");
   if (buyerChatPollTimer) {
     clearInterval(buyerChatPollTimer);
@@ -140,10 +140,10 @@ window.closeBuyerChat = function() {
   window._currentBuyerChatKey = null;
 };
 
-window.sendBuyerChat = async function() {
+window.sendBuyerChat = async function () {
   const input = document.getElementById("buyerChatInput");
-  const val   = input.value.trim();
-  const key   = window._currentBuyerChatKey || buyerChatKey();
+  const val = input.value.trim();
+  const key = window._currentBuyerChatKey || buyerChatKey();
   if (!val || !key) return;
   input.value = "";
 
@@ -163,7 +163,7 @@ window.sendBuyerChat = async function() {
   }
 };
 
-window.openBuyerChatLatest = function() {
+window.openBuyerChatLatest = function () {
   window.openBuyerChat();
 };
 
@@ -182,7 +182,7 @@ async function checkSellerMessagesOnce() {
     const modalOpen = !document.getElementById("buyerChatModal")?.classList.contains("hidden");
     if (lastIsSeller && !modalOpen) showBuyerChatBadge();
     else hideBuyerChatBadge();
-  } catch (_) {}
+  } catch (_) { }
 }
 
 function startSellerMsgNotifier() {
@@ -206,7 +206,7 @@ function hideBuyerChatBadge() {
 }
 
 // ── Track Order ───────────────────────────────────────────
-window.trackLatestOrder = async function() {
+window.trackLatestOrder = async function () {
   const user = window.currentUser || JSON.parse(localStorage.getItem("makan_user") || "null");
   if (!user) {
     notifyBuyer("Please log in first.", "warning");

@@ -7,9 +7,9 @@ function showSellerToast(message, type = "info") {
 
   const colors = {
     success: { bg: "rgba(16, 185, 129, 0.92)", border: "#34d399", text: "#ffffff" },
-    error:   { bg: "rgba(239, 68, 68, 0.94)",  border: "#f87171", text: "#ffffff" },
+    error: { bg: "rgba(239, 68, 68, 0.94)", border: "#f87171", text: "#ffffff" },
     warning: { bg: "rgba(245, 158, 11, 0.94)", border: "#fbbf24", text: "#030717" },
-    info:    { bg: "rgba(2, 132, 199, 0.94)",  border: "#00f2fe", text: "#ffffff" }
+    info: { bg: "rgba(2, 132, 199, 0.94)", border: "#00f2fe", text: "#ffffff" }
   };
   const c = colors[type] || colors.info;
 
@@ -35,13 +35,13 @@ window.showSellerToast = showSellerToast;
 
 function showSellerConfirm({ title = "Confirm Action", subtitle = "Please review before continuing", message = "", confirmText = "Confirm", danger = false } = {}) {
   return new Promise((resolve) => {
-    const modal     = document.getElementById("sellerConfirmModal");
-    const titleEl   = document.getElementById("sellerConfirmTitle");
-    const subEl     = document.getElementById("sellerConfirmSub");
-    const msgEl     = document.getElementById("sellerConfirmMessage");
-    const okBtn     = document.getElementById("sellerConfirmOkBtn");
+    const modal = document.getElementById("sellerConfirmModal");
+    const titleEl = document.getElementById("sellerConfirmTitle");
+    const subEl = document.getElementById("sellerConfirmSub");
+    const msgEl = document.getElementById("sellerConfirmMessage");
+    const okBtn = document.getElementById("sellerConfirmOkBtn");
     const cancelBtn = document.getElementById("sellerConfirmCancelBtn");
-    const closeBtn  = document.getElementById("sellerConfirmCloseBtn");
+    const closeBtn = document.getElementById("sellerConfirmCloseBtn");
 
     if (!modal || !okBtn || !cancelBtn) {
       resolve(window.confirm(message));
@@ -49,9 +49,9 @@ function showSellerConfirm({ title = "Confirm Action", subtitle = "Please review
     }
 
     titleEl.textContent = title;
-    subEl.textContent   = subtitle;
-    msgEl.textContent   = message;
-    okBtn.textContent   = confirmText;
+    subEl.textContent = subtitle;
+    msgEl.textContent = message;
+    okBtn.textContent = confirmText;
     okBtn.style.background = danger
       ? "linear-gradient(135deg, #dc2626, #ef4444)"
       : "";
@@ -66,10 +66,10 @@ function showSellerConfirm({ title = "Confirm Action", subtitle = "Please review
       resolve(result);
     };
 
-    okBtn.onclick     = () => cleanup(true);
+    okBtn.onclick = () => cleanup(true);
     cancelBtn.onclick = () => cleanup(false);
     if (closeBtn) closeBtn.onclick = () => cleanup(false);
-    modal.onclick     = (e) => { if (e.target === modal) cleanup(false); };
+    modal.onclick = (e) => { if (e.target === modal) cleanup(false); };
 
     modal.classList.remove("hidden");
   });
@@ -127,10 +127,10 @@ async function verifySellerSessionCookie() {
 }
 
 // ── Sign-out ──────────────────────────────────────────────
-window.handleLogout = async function() {
+window.handleLogout = async function () {
   try {
     await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", keepalive: true });
-  } catch (_) {}
+  } catch (_) { }
   localStorage.removeItem("makan_user");
   window.location.href = "login.html";
 };
@@ -138,16 +138,16 @@ window.handleLogout = async function() {
 // ── Inventory ─────────────────────────────────────────────
 let menuData = [];
 
-window.toggleModal = function() {
+window.toggleModal = function () {
   document.getElementById("menuModal").classList.toggle("hidden");
 };
 
-window.saveNewMenu = async function() {
-  const name  = document.getElementById("newName").value.trim();
+window.saveNewMenu = async function () {
+  const name = document.getElementById("newName").value.trim();
   const price = parseInt(document.getElementById("newPrice").value);
   const stock = parseInt(document.getElementById("newStock").value);
   const emoji = document.getElementById("newEmoji").value || "🍛";
-  const tags  = document.getElementById("newTags").value.split(",").map(t => t.trim()).filter(Boolean);
+  const tags = document.getElementById("newTags").value.split(",").map(t => t.trim()).filter(Boolean);
 
   if (!name || isNaN(price) || price < 0 || isNaN(stock) || stock < 0) {
     showSellerToast("Please fill in all fields correctly!", "warning");
@@ -198,7 +198,7 @@ function loadInventory() {
   inventoryPollTimer = setInterval(fetchInventoryOnce, 8000);
 }
 
-window.closeEditMenuModal = function() {
+window.closeEditMenuModal = function () {
   const modal = document.getElementById("editMenuModal");
   if (modal) modal.classList.add("hidden");
   const msgEl = document.getElementById("edit-menu-msg");
@@ -211,23 +211,23 @@ function showEditMenuMsg(msg, isError = true) {
   el.textContent = msg;
   el.style.display = "block";
   el.style.background = isError ? "rgba(239,68,68,0.12)" : "rgba(34,197,94,0.12)";
-  el.style.border     = isError ? "1px solid rgba(239,68,68,0.35)" : "1px solid rgba(34,197,94,0.35)";
-  el.style.color      = isError ? "#f87171" : "#4ade80";
+  el.style.border = isError ? "1px solid rgba(239,68,68,0.35)" : "1px solid rgba(34,197,94,0.35)";
+  el.style.color = isError ? "#f87171" : "#4ade80";
 }
 
-window.editStock = function(id) {
+window.editStock = function (id) {
   const item = menuData.find(m => m.id === id);
   if (!item) {
     showSellerToast("Menu item not found.", "error");
     return;
   }
 
-  document.getElementById("editMenuId").value     = item.id;
-  document.getElementById("editName").value       = item.name || "";
-  document.getElementById("editPrice").value      = item.price ?? 0;
+  document.getElementById("editMenuId").value = item.id;
+  document.getElementById("editName").value = item.name || "";
+  document.getElementById("editPrice").value = item.price ?? 0;
   document.getElementById("editStockInput").value = item.stock ?? 0;
-  document.getElementById("editEmoji").value      = item.emoji || "🍽️";
-  document.getElementById("editTags").value       = Array.isArray(item.tags) ? item.tags.join(", ") : "";
+  document.getElementById("editEmoji").value = item.emoji || "🍽️";
+  document.getElementById("editTags").value = Array.isArray(item.tags) ? item.tags.join(", ") : "";
 
   const msgEl = document.getElementById("edit-menu-msg");
   if (msgEl) msgEl.style.display = "none";
@@ -236,14 +236,14 @@ window.editStock = function(id) {
   document.getElementById("editStockInput")?.focus();
 };
 
-window.saveEditedMenu = async function() {
-  const id    = document.getElementById("editMenuId").value;
-  const name  = document.getElementById("editName").value.trim();
+window.saveEditedMenu = async function () {
+  const id = document.getElementById("editMenuId").value;
+  const name = document.getElementById("editName").value.trim();
   const price = parseInt(document.getElementById("editPrice").value, 10);
   const stock = parseInt(document.getElementById("editStockInput").value, 10);
   const emoji = document.getElementById("editEmoji").value.trim() || "🍽️";
-  const tags  = document.getElementById("editTags").value.split(",").map(t => t.trim()).filter(Boolean);
-  const btn   = document.getElementById("saveEditMenuBtn");
+  const tags = document.getElementById("editTags").value.split(",").map(t => t.trim()).filter(Boolean);
+  const btn = document.getElementById("saveEditMenuBtn");
 
   if (!id) return;
   if (!name) { showEditMenuMsg("Please enter an item name."); return; }
@@ -273,7 +273,7 @@ window.saveEditedMenu = async function() {
   }
 };
 
-window.deleteProduct = async function(id) {
+window.deleteProduct = async function (id) {
   const item = menuData.find(m => m.id === id);
   if (!item) return;
 
@@ -309,8 +309,8 @@ function renderInventory() {
   let lowStock = 0, outOfStock = 0;
 
   tbody.innerHTML = menuData.map(item => {
-    if (item.stock === 0)       outOfStock++;
-    else if (item.stock <= 5)   lowStock++;
+    if (item.stock === 0) outOfStock++;
+    else if (item.stock <= 5) lowStock++;
 
     return `
       <tr class="table-row">
@@ -319,10 +319,10 @@ function renderInventory() {
         <td class="p-3 text-sm text-right font-medium text-cyan-400 font-semibold">Rp ${(item.price || 0).toLocaleString()}</td>
         <td class="p-3 text-sm text-center">
           ${item.stock === 0
-            ? '<span class="badge-low">OUT</span>'
-            : item.stock <= 5
-              ? `<span class="badge-low">${item.stock}</span>`
-              : item.stock}
+        ? '<span class="badge-low">OUT</span>'
+        : item.stock <= 5
+          ? `<span class="badge-low">${item.stock}</span>`
+          : item.stock}
         </td>
         <td class="p-3 text-right">
           <div class="flex items-center justify-end gap-1.5 flex-wrap">
@@ -346,12 +346,12 @@ function renderInventory() {
   }).join("");
 
   const totalEl = document.getElementById("total-items");
-  const lowEl   = document.getElementById("low-stock-count");
-  const outEl   = document.getElementById("out-of-stock-count");
+  const lowEl = document.getElementById("low-stock-count");
+  const outEl = document.getElementById("out-of-stock-count");
 
   if (totalEl) totalEl.innerText = menuData.length;
-  if (lowEl)   lowEl.innerText   = lowStock;
-  if (outEl)   outEl.innerText   = outOfStock;
+  if (lowEl) lowEl.innerText = lowStock;
+  if (outEl) outEl.innerText = outOfStock;
 }
 
 // ── Orders (Grouped by Customer) ──────────────────────────
@@ -414,12 +414,12 @@ function toOrderDate(timestamp) {
 function formatOrderDate(timestamp) {
   const date = toOrderDate(timestamp);
   if (!date) return "Recent";
-  
+
   const now = new Date();
   const diffMinutes = Math.floor((now - date) / 60000);
   if (diffMinutes < 1) return "Just now";
   if (diffMinutes < 60) return `${diffMinutes}m ago`;
-  
+
   return date.toLocaleString('en-US', {
     day: 'numeric',
     month: 'short',
@@ -505,7 +505,7 @@ function renderActionButtons(order) {
 }
 
 // ── Receipt / Payment Slip ────────────────────────────
-window.openReceiptModal = function(orderId) {
+window.openReceiptModal = function (orderId) {
   const order = window.activeOrders[orderId];
   if (!order) { showSellerToast("Order data not found.", "error"); return; }
 
@@ -518,7 +518,7 @@ window.openReceiptModal = function(orderId) {
   if (window.logActivity) window.logActivity("view_receipt", { orderId, totalPrice: order.totalPrice || 0 });
 };
 
-window.closeReceiptModal = function() {
+window.closeReceiptModal = function () {
   const modal = document.getElementById("receiptModal");
   if (modal) modal.classList.add("hidden");
 };
@@ -530,28 +530,28 @@ function _buildReceiptHTML(order) {
   });
   const timeStr = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
-  const orderId     = (order.id || "").slice(-8).toUpperCase();
-  const items       = order.items || [];
-  const totalPrice  = order.totalPrice || items.reduce((s, i) => s + ((i.price||0)*(i.quantity||1)), 0);
-  const address     = order.location?.address || "No address";
-  const notes       = order.notes || order.location?.details || "";
-  const payMethod   = order.method || order.paymentMethod || "QRIS";
+  const orderId = (order.id || "").slice(-8).toUpperCase();
+  const items = order.items || [];
+  const totalPrice = order.totalPrice || items.reduce((s, i) => s + ((i.price || 0) * (i.quantity || 1)), 0);
+  const address = order.location?.address || "No address";
+  const notes = order.notes || order.location?.details || "";
+  const payMethod = order.method || order.paymentMethod || "QRIS";
   const customerName = (order.customerName || order.userName || "Customer").trim();
-  const customerEmail= (order.customerEmail || order.userEmail || "");
-  const status      = order.status || "Processing";
+  const customerEmail = (order.customerEmail || order.userEmail || "");
+  const status = order.status || "Processing";
 
   // Prepare order timestamp
   let orderTimestamp = "";
   const parsedTs = toOrderDate(order.timestamp);
   if (parsedTs) {
-    orderTimestamp = parsedTs.toLocaleString("en-US", { day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+    orderTimestamp = parsedTs.toLocaleString("en-US", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
   } else {
     orderTimestamp = dateStr;
   }
 
-  const subtotal   = items.reduce((s, i) => s + ((i.price||0)*(i.quantity||1)), 0);
-  const taxRate    = 0; // Change here if tax applies
-  const taxAmount  = Math.round(subtotal * taxRate);
+  const subtotal = items.reduce((s, i) => s + ((i.price || 0) * (i.quantity || 1)), 0);
+  const taxRate = 0; // Change here if tax applies
+  const taxAmount = Math.round(subtotal * taxRate);
   const grandTotal = subtotal + taxAmount;
 
   // Status label
@@ -568,15 +568,15 @@ function _buildReceiptHTML(order) {
   // Build items rows
   const itemsHTML = items.length > 0
     ? items.map(item => {
-        const subtotalItem = (item.price||0) * (item.quantity||1);
-        return `
+      const subtotalItem = (item.price || 0) * (item.quantity || 1);
+      return `
           <tr class="receipt-item-row">
-            <td class="receipt-td-name">${item.emoji||"🍽️"} ${item.name}</td>
+            <td class="receipt-td-name">${item.emoji || "🍽️"} ${item.name}</td>
             <td class="receipt-td-qty">${item.quantity}x</td>
-            <td class="receipt-td-price">Rp ${(item.price||0).toLocaleString("en-US")}</td>
+            <td class="receipt-td-price">Rp ${(item.price || 0).toLocaleString("en-US")}</td>
             <td class="receipt-td-subtotal">Rp ${subtotalItem.toLocaleString("en-US")}</td>
           </tr>`;
-      }).join("")
+    }).join("")
     : `<tr><td colspan="4" style="text-align:center; color:#999; padding:8px 0; font-style:italic;">No items</td></tr>`;
 
   const receiptHTML = `
@@ -670,7 +670,7 @@ function _buildReceiptHTML(order) {
         </tr>
         ${taxAmount > 0 ? `
         <tr>
-          <td class="receipt-total-label">Tax (${taxRate*100}%)</td>
+          <td class="receipt-total-label">Tax (${taxRate * 100}%)</td>
           <td class="receipt-total-value">Rp ${taxAmount.toLocaleString("en-US")}</td>
         </tr>` : ""}
         <tr>
@@ -709,7 +709,7 @@ function _buildReceiptHTML(order) {
   if (container) container.innerHTML = receiptHTML;
 }
 
-window.printReceipt = function() {
+window.printReceipt = function () {
   const printContent = document.getElementById("receipt-printable");
   if (!printContent) return;
 
@@ -818,13 +818,13 @@ window.printReceipt = function() {
   }, 400);
 };
 
-window.toggleCustomerGroup = function(customerKey) {
+window.toggleCustomerGroup = function (customerKey) {
   const current = window.customerAccordionState[customerKey] !== false; // default true
   window.customerAccordionState[customerKey] = !current;
   renderCustomerOrders();
 };
 
-window.setOrdersFilter = function(filterName) {
+window.setOrdersFilter = function (filterName) {
   window.ordersActiveFilter = filterName;
 
   // Update tab buttons
@@ -842,14 +842,14 @@ window.setOrdersFilter = function(filterName) {
   renderCustomerOrders();
 };
 
-window.handleOrdersSearch = function(query) {
+window.handleOrdersSearch = function (query) {
   window.ordersSearchQuery = (query || "").trim().toLowerCase();
   const clearBtn = document.getElementById("orders-search-clear");
   if (clearBtn) clearBtn.style.display = window.ordersSearchQuery ? "flex" : "none";
   renderCustomerOrders();
 };
 
-window.clearOrdersSearch = function() {
+window.clearOrdersSearch = function () {
   const input = document.getElementById("orders-search-input");
   const clearBtn = document.getElementById("orders-search-clear");
   if (input) input.value = "";
@@ -858,7 +858,7 @@ window.clearOrdersSearch = function() {
   renderCustomerOrders();
 };
 
-window.rejectOrder = async function(orderId) {
+window.rejectOrder = async function (orderId) {
   const confirmed = await showSellerConfirm({
     title: "Reject Order",
     subtitle: "Customer will see the rejected status",
@@ -884,34 +884,34 @@ function renderCustomerOrders() {
   });
 
   // Update summary numbers
-  const totalEl     = document.getElementById("orders-count-total");
-  const pendingEl   = document.getElementById("orders-count-pending");
+  const totalEl = document.getElementById("orders-count-total");
+  const pendingEl = document.getElementById("orders-count-pending");
   const preparingEl = document.getElementById("orders-count-preparing");
-  const onthewayEl  = document.getElementById("orders-count-ontheway");
+  const onthewayEl = document.getElementById("orders-count-ontheway");
   const completedEl = document.getElementById("orders-count-completed");
-  const newBadgeEl  = document.getElementById("orders-badge-new");
+  const newBadgeEl = document.getElementById("orders-badge-new");
 
-  if (totalEl)     totalEl.innerText     = counts.total;
-  if (pendingEl)   pendingEl.innerText   = counts.pending;
+  if (totalEl) totalEl.innerText = counts.total;
+  if (pendingEl) pendingEl.innerText = counts.pending;
   if (preparingEl) preparingEl.innerText = counts.preparing;
-  if (onthewayEl)  onthewayEl.innerText  = counts.ontheway;
+  if (onthewayEl) onthewayEl.innerText = counts.ontheway;
   if (completedEl) completedEl.innerText = counts.completed;
-  if (newBadgeEl)  newBadgeEl.style.display = counts.pending > 0 ? "inline-block" : "none";
+  if (newBadgeEl) newBadgeEl.style.display = counts.pending > 0 ? "inline-block" : "none";
 
   // Update tab counts
-  const tabAll       = document.getElementById("tab-count-all");
-  const tabPending   = document.getElementById("tab-count-pending");
+  const tabAll = document.getElementById("tab-count-all");
+  const tabPending = document.getElementById("tab-count-pending");
   const tabPreparing = document.getElementById("tab-count-preparing");
-  const tabOntheway  = document.getElementById("tab-count-ontheway");
+  const tabOntheway = document.getElementById("tab-count-ontheway");
   const tabCompleted = document.getElementById("tab-count-completed");
-  const tabRejected  = document.getElementById("tab-count-rejected");
+  const tabRejected = document.getElementById("tab-count-rejected");
 
-  if (tabAll)       tabAll.innerText       = counts.total;
-  if (tabPending)   tabPending.innerText   = counts.pending;
+  if (tabAll) tabAll.innerText = counts.total;
+  if (tabPending) tabPending.innerText = counts.pending;
   if (tabPreparing) tabPreparing.innerText = counts.preparing;
-  if (tabOntheway)  tabOntheway.innerText  = counts.ontheway;
+  if (tabOntheway) tabOntheway.innerText = counts.ontheway;
   if (tabCompleted) tabCompleted.innerText = counts.completed;
-  if (tabRejected)  tabRejected.innerText  = counts.rejected;
+  if (tabRejected) tabRejected.innerText = counts.rejected;
 
   // Group orders by Customer
   const customerMap = new Map();
@@ -952,12 +952,12 @@ function renderCustomerOrders() {
 
       // 2. Search Query Filter
       if (query) {
-        const orderIdMatch   = (order.id || "").toLowerCase().includes(query);
-        const nameMatch      = group.name.toLowerCase().includes(query);
-        const emailMatch     = group.email.toLowerCase().includes(query);
-        const addressMatch   = (order.location?.address || "").toLowerCase().includes(query);
-        const itemsMatch     = (order.items || []).some(item => (item.name || "").toLowerCase().includes(query));
-        const statusMatch    = (order.status || "").toLowerCase().includes(query);
+        const orderIdMatch = (order.id || "").toLowerCase().includes(query);
+        const nameMatch = group.name.toLowerCase().includes(query);
+        const emailMatch = group.email.toLowerCase().includes(query);
+        const addressMatch = (order.location?.address || "").toLowerCase().includes(query);
+        const itemsMatch = (order.items || []).some(item => (item.name || "").toLowerCase().includes(query));
+        const statusMatch = (order.status || "").toLowerCase().includes(query);
         if (!orderIdMatch && !nameMatch && !emailMatch && !addressMatch && !itemsMatch && !statusMatch) {
           return false;
         }
@@ -990,15 +990,15 @@ function renderCustomerOrders() {
         <div class="orders-empty-icon">${isSearching ? "🔍" : isFiltered ? "📋" : "🍽️"}</div>
         <div class="text-white/80 font-bold text-sm">
           ${isSearching
-            ? `No orders found matching "${window.ordersSearchQuery}"`
-            : isFiltered
-              ? `No ${filter} orders found`
-              : "No incoming orders yet"}
+        ? `No orders found matching "${window.ordersSearchQuery}"`
+        : isFiltered
+          ? `No ${filter} orders found`
+          : "No incoming orders yet"}
         </div>
         <div class="text-white/40 text-xs mt-1">
           ${isSearching || isFiltered
-            ? `<button onclick="setOrdersFilter('all'); clearOrdersSearch();" class="text-cyan-400 hover:underline mt-2 inline-block">Reset search & filters</button>`
-            : "When buyers place food orders, they will appear here grouped by customer in real-time."}
+        ? `<button onclick="setOrdersFilter('all'); clearOrdersSearch();" class="text-cyan-400 hover:underline mt-2 inline-block">Reset search & filters</button>`
+        : "When buyers place food orders, they will appear here grouped by customer in real-time."}
         </div>
       </div>`;
     return;
@@ -1021,11 +1021,11 @@ function renderCustomerOrders() {
     });
 
     let statusPills = [];
-    if (customerStatusCounts.pending)   statusPills.push(`<span class="status-badge status-processing text-[10px] py-0.5">${customerStatusCounts.pending} Pending</span>`);
+    if (customerStatusCounts.pending) statusPills.push(`<span class="status-badge status-processing text-[10px] py-0.5">${customerStatusCounts.pending} Pending</span>`);
     if (customerStatusCounts.preparing) statusPills.push(`<span class="status-badge status-preparing text-[10px] py-0.5">${customerStatusCounts.preparing} Preparing</span>`);
-    if (customerStatusCounts.ontheway)  statusPills.push(`<span class="status-badge status-onway text-[10px] py-0.5">${customerStatusCounts.ontheway} On the Way</span>`);
+    if (customerStatusCounts.ontheway) statusPills.push(`<span class="status-badge status-onway text-[10px] py-0.5">${customerStatusCounts.ontheway} On the Way</span>`);
     if (customerStatusCounts.completed) statusPills.push(`<span class="status-badge status-delivered text-[10px] py-0.5">${customerStatusCounts.completed} Done</span>`);
-    if (customerStatusCounts.rejected)  statusPills.push(`<span class="status-badge status-cancelled text-[10px] py-0.5">${customerStatusCounts.rejected} Rejected</span>`);
+    if (customerStatusCounts.rejected) statusPills.push(`<span class="status-badge status-cancelled text-[10px] py-0.5">${customerStatusCounts.rejected} Rejected</span>`);
 
     return `
       <div class="customer-group-card ${group.hasPending ? 'has-pending' : ''}">
@@ -1062,15 +1062,15 @@ function renderCustomerOrders() {
         ${isOpen ? `
           <div class="customer-orders-body">
             ${group.displayOrders.map(order => {
-              const norm = normalizeOrderStatus(order.status);
-              const orderTime = formatOrderDate(order.timestamp);
-              const items = order.items || [];
-              const address = order.location?.address || "No address provided";
-              const notes = order.notes || order.location?.details || "";
-              const paymentMethod = order.method || order.paymentMethod || "QRIS";
-              const totalPrice = order.totalPrice || 0;
+      const norm = normalizeOrderStatus(order.status);
+      const orderTime = formatOrderDate(order.timestamp);
+      const items = order.items || [];
+      const address = order.location?.address || "No address provided";
+      const notes = order.notes || order.location?.details || "";
+      const paymentMethod = order.method || order.paymentMethod || "QRIS";
+      const totalPrice = order.totalPrice || 0;
 
-              return `
+      return `
                 <div class="order-card order-card-${norm}">
                   <!-- Order Top Bar -->
                   <div class="order-top-bar">
@@ -1123,7 +1123,7 @@ function renderCustomerOrders() {
                   </div>
                 </div>
               `;
-            }).join('')}
+    }).join('')}
           </div>
         ` : ''}
       </div>
@@ -1166,7 +1166,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-window.updateOrderStatus = async function(orderId, status) {
+window.updateOrderStatus = async function (orderId, status) {
   try {
     const res = await fetch(`/api/orders?id=${encodeURIComponent(orderId)}`, {
       method: "PUT",
@@ -1192,7 +1192,7 @@ function chatKeyForOrder(order) {
   return getCustomerInfo(order).key.replace(/\//g, "_");
 }
 function chatEsc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 async function sendSellerChatTo(key, order, text) {
   const info = order ? getCustomerInfo(order) : null;
@@ -1219,15 +1219,15 @@ function renderOrderChatModalMessages(msgs) {
       <span class="text-[8px] text-gray-500 mb-0.5">${m.sender.toUpperCase()}</span>
       <div class="px-3 py-2 rounded-xl max-w-[80%] text-sm
         ${m.sender === "seller"
-          ? "bg-gradient-to-r from-[#0284c7] to-[#00f2fe] text-white font-medium rounded-tr-sm shadow-sm"
-          : "bg-white/10 text-white rounded-tl-sm"}">
+      ? "bg-gradient-to-r from-[#0284c7] to-[#00f2fe] text-white font-medium rounded-tr-sm shadow-sm"
+      : "bg-white/10 text-white rounded-tl-sm"}">
         ${chatEsc(m.text)}
       </div>
     </div>`).join("");
   box.scrollTop = box.scrollHeight;
 }
 
-window.openChatModal = function(orderId) {
+window.openChatModal = function (orderId) {
   const order = window.activeOrders[orderId];
   if (!order) return;
   const key = chatKeyForOrder(order);
@@ -1243,7 +1243,7 @@ window.openChatModal = function(orderId) {
       if (!res.ok) return;
       const data = await window.safeJson(res);
       renderOrderChatModalMessages(data?.chat?.messages || []);
-    } catch (_) {}
+    } catch (_) { }
   };
 
   if (modalChatPollTimer) clearInterval(modalChatPollTimer);
@@ -1251,14 +1251,14 @@ window.openChatModal = function(orderId) {
   modalChatPollTimer = setInterval(loadThread, 3000);
 };
 
-window.closeChatModal = function() {
+window.closeChatModal = function () {
   document.getElementById("chatModal").classList.add("hidden");
   if (modalChatPollTimer) { clearInterval(modalChatPollTimer); modalChatPollTimer = null; }
 };
 
 document.getElementById("sendChatBtn")?.addEventListener("click", async () => {
   const input = document.getElementById("chatInput");
-  const val   = input.value.trim();
+  const val = input.value.trim();
   if (!val || !window.currentChatKey) return;
   input.value = "";
   await sendSellerChatTo(window.currentChatKey, window.activeOrders[window.currentChatOrderId], val);
@@ -1273,14 +1273,14 @@ document.getElementById("sendChatBtn")?.addEventListener("click", async () => {
 let driverMarker = null, driverMap = null;
 window.currentMapOrderId = null;
 
-window.openTrackerModal = function(orderId) {
+window.openTrackerModal = function (orderId) {
   document.getElementById("trackerModal").classList.remove("hidden");
   window.currentMapOrderId = orderId;
   if (window.logActivity) window.logActivity("open_tracker", { orderId });
 
   const order = window.activeOrders[orderId];
   if (!driverMap) {
-    driverMap   = L.map("sellerMap").setView([-6.2849, 107.1706], 15);
+    driverMap = L.map("sellerMap").setView([-6.2849, 107.1706], 15);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(driverMap);
     driverMarker = L.marker([-6.2849, 107.1706], { draggable: true }).addTo(driverMap);
 
@@ -1303,7 +1303,7 @@ window.openTrackerModal = function(orderId) {
   setTimeout(() => driverMap.invalidateSize(), 200);
 };
 
-window.closeTrackerModal = function() {
+window.closeTrackerModal = function () {
   document.getElementById("trackerModal").classList.add("hidden");
   window.currentMapOrderId = null;
 };
@@ -1318,10 +1318,10 @@ if (currentSeller) {
 }
 
 // ── Chat Inbox (Seller Private Chat Panel) — satu thread per buyer ──
-let inboxPollTimer         = null;
-let currentInboxChatKey    = null;
-let inboxChatPollTimer     = null;
-let inboxChatsCache        = [];
+let inboxPollTimer = null;
+let currentInboxChatKey = null;
+let inboxChatPollTimer = null;
+let inboxChatsCache = [];
 
 async function fetchAllInboxChats() {
   try {
@@ -1334,7 +1334,7 @@ async function fetchAllInboxChats() {
     if (!document.getElementById("chatInboxPanel")?.classList.contains("hidden")) {
       renderInboxConvoList(inboxChatsCache);
     }
-  } catch (_) {}
+  } catch (_) { }
 }
 
 function initChatInbox() {
@@ -1365,7 +1365,7 @@ async function markChatRead(key) {
 let inboxFilter = "all";   // all | unread
 let inboxSearch = "";
 
-window.setInboxFilter = function(f) {
+window.setInboxFilter = function (f) {
   inboxFilter = f;
   document.querySelectorAll(".inbox-filter-btn").forEach(b => {
     const on = b.dataset.f === f;
@@ -1374,11 +1374,11 @@ window.setInboxFilter = function(f) {
   });
   renderInboxConvoList(inboxChatsCache);
 };
-window.setInboxSearch = function(v) {
+window.setInboxSearch = function (v) {
   inboxSearch = (v || "").trim().toLowerCase();
   renderInboxConvoList(inboxChatsCache);
 };
-window.markAllInboxRead = async function() {
+window.markAllInboxRead = async function () {
   await fetch("/api/chats", {
     method: "PUT",
     credentials: "same-origin",
@@ -1411,7 +1411,7 @@ function chatDisplayName(chat) {
 
 function updateUnreadBadge(chats) {
   const unread = chats.reduce((s, c) => s + unreadCount(c), 0);
-  const navBadge  = document.getElementById("chat-unread-badge");
+  const navBadge = document.getElementById("chat-unread-badge");
   const inboxPill = document.getElementById("inbox-unread-pill");
   if (navBadge) {
     navBadge.textContent = unread;
@@ -1444,7 +1444,7 @@ function renderChatInboxSection(chats) {
     const last = lastMsg(chat);
     const unreadN = unreadCount(chat);
     const isUnread = unreadN > 0;
-    const time = last?.time ? new Date(last.time).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) : "";
+    const time = last?.time ? new Date(last.time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : "";
     const preview = chatEsc(last?.text && last.text.length > 50 ? last.text.slice(0, 50) + "…" : last?.text || "");
     const senderLabel = last?.sender === "buyer" ? "Buyer" : "You";
     const orders = buyerOrderCount(chat);
@@ -1467,12 +1467,12 @@ function renderChatInboxSection(chats) {
   }).join("");
 }
 
-window.refreshChatInbox = function() {
+window.refreshChatInbox = function () {
   renderChatInboxSection(inboxChatsCache);
   updateUnreadBadge(inboxChatsCache);
 };
 
-window.openChatInbox = function() {
+window.openChatInbox = function () {
   const panel = document.getElementById("chatInboxPanel");
   const inner = document.getElementById("chatInboxPanelInner");
   if (!panel || !inner) return;
@@ -1482,7 +1482,7 @@ window.openChatInbox = function() {
   if (window.logActivity) window.logActivity("view_inbox", { threadCount: inboxChatsCache.length });
 };
 
-window.closeChatInbox = function() {
+window.closeChatInbox = function () {
   const inner = document.getElementById("chatInboxPanelInner");
   if (inner) inner.style.transform = "translateX(100%)";
   setTimeout(() => {
@@ -1492,7 +1492,7 @@ window.closeChatInbox = function() {
   }, 350);
 };
 
-window.closeChatInboxOnBg = function(e) {
+window.closeChatInboxOnBg = function (e) {
   if (e.target === document.getElementById("chatInboxPanel")) window.closeChatInbox();
 };
 
@@ -1513,7 +1513,7 @@ function renderInboxConvoList(chats) {
     const last = lastMsg(chat);
     const unreadN = unreadCount(chat);
     const isUnread = unreadN > 0;
-    const time = last?.time ? new Date(last.time).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) : "";
+    const time = last?.time ? new Date(last.time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : "";
     const preview = chatEsc(last?.text && last.text.length > 45 ? last.text.slice(0, 45) + "…" : last?.text || "");
     const senderLabel = last?.sender === "buyer" ? "Buyer" : "You";
 
@@ -1534,14 +1534,14 @@ function renderInboxConvoList(chats) {
   }).join("");
 }
 
-window.openInboxDetail = function(chatKey) {
+window.openInboxDetail = function (chatKey) {
   const panel = document.getElementById("chatInboxPanel");
   if (panel && panel.classList.contains("hidden")) window.openChatInbox();
   currentInboxChatKey = chatKey;
   markChatRead(chatKey);
   const detailEl = document.getElementById("inboxChatDetail");
-  const titleEl  = document.getElementById("inboxDetailTitle");
-  const subEl    = document.getElementById("inboxDetailSub");
+  const titleEl = document.getElementById("inboxDetailTitle");
+  const subEl = document.getElementById("inboxDetailSub");
   if (!detailEl) return;
 
   const chat = inboxChatsCache.find(c => c.id === chatKey) || { id: chatKey };
@@ -1562,7 +1562,7 @@ window.openInboxDetail = function(chatKey) {
       renderInboxMessages(msgs);
       const l = msgs.at(-1);
       if (l && l.sender === "buyer" && (l.time || 0) > (d.sellerReadAt || 0) && currentInboxChatKey === chatKey) markChatRead(chatKey);
-    } catch (_) {}
+    } catch (_) { }
   };
   pollInboxThread();
   inboxChatPollTimer = setInterval(pollInboxThread, 3000);
@@ -1581,7 +1581,7 @@ function renderInboxMessages(msgs) {
 
   box.innerHTML = msgs.map(m => {
     const isSeller = m.sender === "seller";
-    const time = m.time ? new Date(m.time).toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'}) : "";
+    const time = m.time ? new Date(m.time).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : "";
     return `
       <div style="display:flex; flex-direction:column; align-items:${isSeller ? 'flex-end' : 'flex-start'};">
         <span style="font-size:0.6rem; color:#555; margin-bottom:3px; padding-right:4px; padding-left:4px;">${isSeller ? 'YOU' : 'BUYER'} · ${time}</span>
@@ -1593,7 +1593,7 @@ function renderInboxMessages(msgs) {
   box.scrollTop = box.scrollHeight;
 }
 
-window.sendInboxReply = async function() {
+window.sendInboxReply = async function () {
   const input = document.getElementById("inboxChatInput");
   if (!input) return;
   const val = input.value.trim();
@@ -1607,7 +1607,7 @@ window.sendInboxReply = async function() {
   }
 };
 
-window.closeInboxDetail = function() {
+window.closeInboxDetail = function () {
   closeInboxDetailSilent();
   renderInboxConvoList(inboxChatsCache);
 };
